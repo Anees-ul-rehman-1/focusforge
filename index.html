@@ -40,11 +40,9 @@
   <!-- THEME COLOR -->
   <meta name="theme-color" content="#0f171e">
 
-  <!-- TAILWIND CSS -->
   <link rel="stylesheet" href="/src/style.css">
 
   <!-- JAVASCRIPT FILES -->
-  <script type="module" src="/src/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const sidebar = document.getElementById("sidebar");
@@ -52,10 +50,14 @@
       sidebar.dataset.collapsed = isCollapsed;
     });
   </script>
+  <script type="module" src="/src/state.js"></script>
+  <script type="module" src="/src/main.js"></script>
+
 </head>
 
-<body class="bg-app text-gray-400">
-  <header id="header" class="p-3 bg-[#161a20] flex justify-between items-center gap-4 border-b border-gray-700">
+<body class="bg-app text-gray-400 flex flex-col">
+  <header id="header"
+    class="sticky top-0 z-20 w-full p-3 bg-[#161a20] flex justify-between items-center gap-4 border-b border-gray-700 shrink-0">
 
     <!-- Left side logo and search box -->
     <div class="flex justify-start gap-5 items-center w-full">
@@ -66,7 +68,7 @@
       <div
         class="snake-border hidden sm:flex border border-gray-300 focus-within:ring-2 focus-within:ring-accent focus-within:border-none justify-start items-center px-3 py-1.5 gap-3 rounded-full w-[clamp(10rem,32vw,36rem)] hover:border-none transition">
         <i data-lucide="search" class="size-4 text-gray-500 shrink-0" aria-hidden="true"></i>
-        <input class="border-none outline-none bg-transparent w-full min-w-0" type="search" placeholder="Search..."
+        <input id="site-search" name="q" class="border-none outline-none bg-transparent w-full min-w-0" type="search" placeholder="Search..."
           aria-label="Search tasks">
       </div>
     </div>
@@ -109,40 +111,32 @@
     </div>
   </header>
 
-  <div class="flex relative">
+  <div class="flex-1 flex flex-col sm:flex-row relative">
     <!-- SIDEBAR -->
     <aside data-collapsed="true" id="sidebar"
-      class="group fixed z-50 bg-[#161a20] bottom-0 left-0 right-0 w-full h-20 border-t border-gray-700 flex flex-row sm:top-16.5 sm:right-auto sm:h-[calc(100dvh-4.2rem)] sm:border-t-0 sm:border-r-2 sm:flex-col sm:justify-between sm:items-stretch sm:w-auto sm:data-[collapsed=false]:w-[clamp(12rem,15vw,18rem)] transition-all duration-300">
+      class="overflow-hidden group fixed bottom-0 left-0 right-0 z-10 bg-[#161a20] w-full h-20 border-t border-gray-700 flex flex-row sm:sticky sm:top-[4.2rem] sm:bottom-auto sm:right-auto sm:h-[calc(100dvh-4.3rem)]  sm:border-t-0 sm:border-r-2 sm:flex-col sm:justify-between sm:items-stretch sm:w-auto sm:data-[collapsed=false]:w-[clamp(12rem,15vw,15rem)] transition-all duration-300">
 
       <nav aria-label="Main Navigation"
         class="flex flex-row justify-around items-center w-full px-2 sm:flex-col sm:items-stretch sm:gap-3 sm:pt-5 sm:px-0">
-        <button type="button" class="sidebar-link sm:bg-slate-700/80">
-          <span aria-hidden="true" class="sidebar-icon bg-slate-700/80 sm:bg-transparent">
-            <i data-lucide="house"></i>
-          </span>
+        <a href="/" class="sidebar-link flex-1 sm:bg-slate-700/80" data-link>
+            <i aria-hidden="true" data-lucide="house"></i>
           <span class="group-data-[collapsed=true]:hidden whitespace-nowrap">Dashboard</span>
-        </button>
+        </a>
 
-        <button type="button" class="sidebar-link">
-          <span aria-hidden="true" class="sidebar-icon sm:bg-transparent">
-            <i data-lucide="clock-4"></i>
-          </span>
+        <a href="/focus" class="flex-1 sidebar-link" data-link>
+            <i aria-hidden="true" data-lucide="clock-4"></i>
           <span class="group-data-[collapsed=true]:hidden whitespace-nowrap">Focus Mode</span>
-        </button>
+        </a>
 
-        <button type="button" class="sidebar-link">
-          <span aria-hidden="true" class="sidebar-icon sm:bg-transparent">
-            <i data-lucide="square-check-big"></i>
-          </span>
+        <a href="/tasks" class="flex-1 sidebar-link" data-link>
+            <i aria-hidden="true" data-lucide="square-check-big"></i>
           <span class="group-data-[collapsed=true]:hidden whitespace-nowrap">Tasks<span>
-        </button>
+        </a>
 
-        <button type="button" class="sidebar-link">
-          <span aria-hidden="true" class="sidebar-icon sm:bg-transparent">
-            <i data-lucide="chart-no-axes-combined"></i>
-          </span>
+        <a href="/stats" class="flex-1 sidebar-link" data-link>
+            <i aria-hidden="true" data-lucide="chart-no-axes-combined"></i>
           <span class="group-data-[collapsed=true]:hidden whitespace-nowrap">Habits &amp; Stats</span>
-        </button>
+        </a>
       </nav>
 
       <div class="p-4 w-full justify-end border border-gray-700 hidden sm:flex">
@@ -152,10 +146,9 @@
         </button>
       </div>
     </aside>
-
-    <main id="main-content"></main>
+    <!-- MAIN CONTECt -->
+    <main id="mainContent" class="flex-1 p-5 space-y-4 mb-20 sm:mb-0"></main>
   </div>
-
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script>

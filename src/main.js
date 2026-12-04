@@ -1,19 +1,14 @@
-const sidebar = document.getElementById("sidebar");
-const toggleBtn = document.getElementById("sidebar-toggle");
-const profileBtn = document.getElementById("profileBtn");
-const profileMenu = document.getElementById("profile-menu");
+import { router } from './router.js';
 
-
-toggleBtn.addEventListener("click", () => {
-    let isCollapsed = sidebar.dataset.collapsed == "true";
-
-    sidebar.dataset.collapsed = !isCollapsed;
-    localStorage.setItem("isCollapsed", !isCollapsed);
-    toggleBtn.setAttribute("aria-expanded", isCollapsed);
+document.addEventListener("click", (e) => {
+   const link = e.target.closest('[data-link]');
+   if(link) {
+    e.preventDefault();
+    history.pushState(null, null, link.href);
+    router();
+   }
 });
 
-profileBtn.addEventListener("click", () => {
-    profileMenu.classList.toggle("hidden");
-    profileMenu.classList.toggle("flex");
-});
+window.addEventListener("popstate", router);
+router();
 

@@ -57,10 +57,10 @@
 /* reusable class components */
 @layer components{
     .sidebar-link{
-        @apply flex flex-col gap-1 items-center sm:flex-row sm:gap-3 sm:px-3 sm:py-2.5 font-medium cursor-pointer transition-all sm:hover:translate-x-2;
+        @apply flex flex-col gap-1 items-center sm:flex-row sm:gap-3 sm:px-3 sm:py-2.5 font-medium cursor-pointer transition-all sm:hover:translate-x-2 sm:hover:bg-gray-800;
     }
-    .sidebar-icon{
-        @apply px-5 py-1 rounded-full sm:p-0 sm:bg-transparent;
+    .container{
+        @apply flex gap-3 items-center flex-wrap;
     }
 }
 
