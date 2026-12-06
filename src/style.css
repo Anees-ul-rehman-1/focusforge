@@ -55,11 +55,12 @@
 }
 
 /* reusable class components */
-@layer components{
-    .sidebar-link{
+@layer components {
+    .sidebar-link {
         @apply flex flex-col gap-1 items-center sm:flex-row sm:gap-3 sm:px-3 sm:py-2.5 font-medium cursor-pointer transition-all sm:hover:translate-x-2 sm:hover:bg-gray-800;
     }
-    .container{
+
+    .containers {
         @apply flex gap-3 items-center flex-wrap;
     }
 }
@@ -100,4 +101,31 @@
 .snake-border:hover:not(:focus-within)::before {
     opacity: 1;
     animation: snake-rotate 2s linear infinite;
+}
+
+/* Chrome, Edge, Safari ke liye (Task list aur Main Page dono par kaam karega) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+    /* Aapke dashboard ka dark background */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    /* Halka slate grey */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Firefox ke liye */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #0f172a;
 }

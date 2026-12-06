@@ -18,9 +18,10 @@ function router() {
     if (route) {
         currPage.innerHTML = route.view();
         route.init();
-        document.querySelectorAll('[data-link]').forEach(link =>{
+        lucide.createIcons();
+        document.querySelectorAll('[data-link]').forEach(link => {
             // const text = link.querySelector('i')
-            if(link.pathname == path) {
+            if (link.pathname == path) {
                 link.classList.add("sm:bg-slate-700/80");
                 link.classList.add("text-accent");
             } else {
